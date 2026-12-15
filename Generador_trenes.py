@@ -3,15 +3,15 @@ import numpy as np
 
 np.random.seed(42)
 
-# 1. Cargar los 97 accidentes reales originales
-archivo_origen = "Dataset1 - Accidentes (ampliado 2010-2013).xlsx"
+# 1. Cargar los 97 accidentes reales del archivo actualizado
+archivo_origen = "Accidentes_de_trenes_actualizado.xlsx"
 df_orig = pd.read_excel(archivo_origen, sheet_name="DataSet Ord")
 df_dicc = pd.read_excel(archivo_origen, sheet_name="Diccionario")
 df_notas = pd.read_excel(archivo_origen, sheet_name="Notas y limitaciones")
 
-n_synth = 10000 - len(df_orig)  # 9.903 buenos viajes
+n_synth = 97  # 97 buenos viajes + 97 accidentes = 194 registros totales
 
-# 2. Definir corredores, trenes y operadoras reales en España
+# 2. Definir corredores, trenes (con su año de fabricación) y operadoras en España
 corredores = [
     {
         "linea": "010 Madrid-Puerta de Atocha – Sevilla-Santa Justa (LAV)",
@@ -23,10 +23,10 @@ corredores = [
         ],
         "servicio": "Viajeros (Alta Velocidad)",
         "modelos": [
-            ("Talgo-Bombardier serie 102 (Pato), 12 coches, 318 plazas, tipo 330", 318, 300),
-            ("Alstom serie 100, 8 coches, 347 plazas, tipo 300", 347, 300),
-            ("Siemens serie 103 (Velaro E), 8 coches, 404 plazas, tipo 350", 404, 300),
-            ("Hitachi-Bombardier ETR 1000 (Frecciarossa), 8 coches, 467 plazas", 467, 300),
+            ("Talgo-Bombardier serie 102 (Pato), 12 coches, 318 plazas, tipo 330", 318, 300, "2004-2007"),
+            ("Alstom serie 100, 8 coches, 347 plazas, tipo 300", 347, 300, "1991-1995"),
+            ("Siemens serie 103 (Velaro E), 8 coches, 404 plazas, tipo 350", 404, 300, "2006-2008"),
+            ("Hitachi-Bombardier ETR 1000 (Frecciarossa), 8 coches, 467 plazas", 467, 300, "2021-2022"),
         ],
         "admin": "Adif-AV",
         "operadoras": ["Renfe Viajeros", "Renfe Operadora", "Iryo", "Ouigo España"],
@@ -42,10 +42,10 @@ corredores = [
         ],
         "servicio": "Viajeros (Alta Velocidad)",
         "modelos": [
-            ("Siemens serie 103 (Velaro E), 8 coches, 404 plazas, tipo 350", 404, 300),
-            ("Talgo serie 112, 12 coches, 365 plazas, tipo 330", 365, 300),
-            ("Alstom Euroduplex serie 100/TGV 2N2, doble piso, 509 plazas", 509, 300),
-            ("Hitachi-Bombardier ETR 1000 (Frecciarossa), 8 coches, 467 plazas", 467, 300),
+            ("Siemens serie 103 (Velaro E), 8 coches, 404 plazas, tipo 350", 404, 300, "2006-2008"),
+            ("Talgo serie 112, 12 coches, 365 plazas, tipo 330", 365, 300, "2008-2011"),
+            ("Alstom Euroduplex serie 100/TGV 2N2, doble piso, 509 plazas", 509, 300, "2011-2014"),
+            ("Hitachi-Bombardier ETR 1000 (Frecciarossa), 8 coches, 467 plazas", 467, 300, "2021-2022"),
         ],
         "admin": "Adif-AV",
         "operadoras": ["Renfe Viajeros", "Renfe Operadora", "Iryo", "Ouigo España"],
@@ -61,9 +61,9 @@ corredores = [
         ],
         "servicio": "Viajeros (Media Distancia)",
         "modelos": [
-            ("Autopropulsado eléctrico serie 449, 5 coches, 263 plazas, tipo 160", 263, 160),
-            ("Autopropulsado serie 470, 3 coches, 224 plazas, tipo 140", 224, 140),
-            ("Talgo Alvia serie 130, 11 coches + 2 cabezas motrices, 299 plazas", 299, 200),
+            ("Autopropulsado eléctrico serie 449, 5 coches, 263 plazas, tipo 160", 263, 160, "2008-2011"),
+            ("Autopropulsado serie 470, 3 coches, 224 plazas, tipo 140", 224, 140, "1974-1985"),
+            ("Talgo Alvia serie 130, 11 coches + 2 cabezas motrices, 299 plazas", 299, 200, "2006-2010"),
         ],
         "admin": "Adif",
         "operadoras": ["Renfe Operadora", "Renfe Viajeros"],
@@ -79,10 +79,10 @@ corredores = [
         ],
         "servicio": "Viajeros (Cercanías)",
         "modelos": [
-            ("Unidad eléctrica serie 446, 3 coches, 759 plazas (sentadas y de pie)", 759, 100),
-            ("Unidad eléctrica serie 447, 3 coches, 702 plazas, tipo 120A", 702, 120),
-            ("Unidad eléctrica Civia serie 465, 5 coches, 997 plazas, tipo 120", 997, 120),
-            ("Unidad eléctrica dos pisos serie 450, 6 coches, 1008 plazas, tipo 140", 1008, 140),
+            ("Unidad eléctrica serie 446, 3 coches, 759 plazas (sentadas y de pie)", 759, 100, "1989-1993"),
+            ("Unidad eléctrica serie 447, 3 coches, 702 plazas, tipo 120A", 702, 120, "1992-2001"),
+            ("Unidad eléctrica Civia serie 465, 5 coches, 997 plazas, tipo 120", 997, 120, "2004-2010"),
+            ("Unidad eléctrica dos pisos serie 450, 6 coches, 1008 plazas, tipo 140", 1008, 140, "1990-1994"),
         ],
         "admin": "Adif",
         "operadoras": ["Renfe Operadora", "Renfe Viajeros", "Renfe Operadora (Rodalies de Catalunya)", "Renfe Viajeros (Rodalies de Catalunya)"],
@@ -98,9 +98,9 @@ corredores = [
         ],
         "servicio": "Viajeros (Larga Distancia)",
         "modelos": [
-            ("Locomotora serie 252 + composición Talgo VII, 9 coches, 280 plazas", 280, 160),
-            ("Talgo Alvia serie 130, 11 coches + 2 cabezas motrices, 299 plazas", 299, 160),
-            ("Autopropulsado eléctrico serie 449, 5 coches, 263 plazas, tipo 160", 263, 160),
+            ("Locomotora serie 252 + composición Talgo VII, 9 coches, 280 plazas", 280, 160, "1991-1993"),
+            ("Talgo Alvia serie 130, 11 coches + 2 cabezas motrices, 299 plazas", 299, 160, "2006-2010"),
+            ("Autopropulsado eléctrico serie 449, 5 coches, 263 plazas, tipo 160", 263, 160, "2008-2011"),
         ],
         "admin": "Adif",
         "operadoras": ["Renfe Operadora", "Renfe Viajeros"],
@@ -116,10 +116,10 @@ corredores = [
         ],
         "servicio": "Mercancías",
         "modelos": [
-            ("Locomotora eléctrica serie 253 + 22 vagones portacontenedores MC, 1.180 t", 0, 100),
-            ("Locomotora diésel serie 335 (Vossloh) + 18 vagones plataforma Sgnss, 1.050 t", 0, 100),
-            ("Locomotora eléctrica serie 251 + 16 vagones bobineros Shimmns, 1.240 t", 0, 100),
-            ("Locomotora Euro 6000 (serie 256) + 24 vagones intermodales, 1.350 t", 0, 100),
+            ("Locomotora eléctrica serie 253 + 22 vagones portacontenedores MC, 1.180 t", 0, 100, "2008-2010"),
+            ("Locomotora diésel serie 335 (Vossloh) + 18 vagones plataforma Sgnss, 1.050 t", 0, 100, "2006-2008"),
+            ("Locomotora eléctrica serie 251 + 16 vagones bobineros Shimmns, 1.240 t", 0, 100, "1982-1984"),
+            ("Locomotora Euro 6000 (serie 256) + 24 vagones intermodales, 1.350 t", 0, 100, "2021-2023"),
         ],
         "admin": "Adif",
         "operadoras": ["Renfe Mercancías", "Captrain España", "Transfesa Rail", "Continental Rail", "Logitren"],
@@ -135,9 +135,9 @@ corredores = [
         ],
         "servicio": "Viajeros (Cercanías, ancho métrico)",
         "modelos": [
-            ("Unidad eléctrica serie 3600 (ancho métrico), 2 coches, 220 plazas", 220, 80),
-            ("Unidad diésel serie 2700 (ancho métrico), 2 coches, 210 plazas", 210, 90),
-            ("Unidad eléctrica serie 3800 (ancho métrico), 3 coches, 330 plazas", 330, 80),
+            ("Unidad eléctrica serie 3600 (ancho métrico), 2 coches, 220 plazas", 220, 80, "2006-2007"),
+            ("Unidad diésel serie 2700 (ancho métrico), 2 coches, 210 plazas", 210, 90, "2009-2011"),
+            ("Unidad eléctrica serie 3800 (ancho métrico), 3 coches, 330 plazas", 330, 80, "1992-1995"),
         ],
         "admin": "Adif (Red de Ancho Métrico)",
         "operadoras": ["Renfe Operadora (ancho métrico)", "Renfe Viajeros (RAM)", "Feve (Ferrocarriles de Vía Estrecha)"],
@@ -158,7 +158,7 @@ hours_weights = np.array([
 hours_weights = hours_weights / hours_weights.sum()
 corridor_weights = [0.16, 0.17, 0.14, 0.24, 0.11, 0.12, 0.06]
 
-# 3. Generar los 9.903 registros de buenos viajes
+# 3. Generar los 97 registros de buenos viajes
 synth_rows = []
 for i in range(n_synth):
     fecha = dates[i]
@@ -190,7 +190,10 @@ for i in range(n_synth):
         pref = np.random.choice(corr["prefijo_tren"])
 
     lugar = np.random.choice(corr["lugares"])
-    modelo, cap_plazas, vel_max = corr["modelos"][np.random.randint(len(corr["modelos"]))]
+    modelo, cap_plazas, vel_max, anio_fab = corr["modelos"][np.random.randint(len(corr["modelos"]))]
+
+    # Mantener proporción realista de nulos en 'año fabricación' (~55% sin dato, coherente con el dataset original)
+    anio_fab_val = anio_fab if np.random.rand() < 0.45 else np.nan
 
     hr = np.random.choice(24, p=hours_weights)
     if corr["servicio"] == "Mercancías" and np.random.rand() < 0.45:
@@ -218,7 +221,7 @@ for i in range(n_synth):
     train_num = f"{pref}{np.random.randint(10, 99)}"
 
     synth_rows.append({
-        "ID": f"V{i+1:04d}",
+        "ID": f"V{i+1:02d}",
         "Informe CIAF": "No aplica",
         "Fecha": fecha,
         "Hora": hora_str,
@@ -229,6 +232,8 @@ for i in range(n_synth):
         "Admin. de infraestructura": admin,
         "Tren(es) implicado(s)": f"Tren {train_num}",
         "Modelo de tren": modelo,
+        "año fabricación": anio_fab_val,
+        "año fabricación IA": np.nan,
         "Tipo de servicio": corr["servicio"],
         "Capacidad máx. (plazas)": cap_val,
         "Nota capacidad": nota_cap,
@@ -258,8 +263,8 @@ df_full = df_full.sort_values(by=["Fecha", "ID"], ascending=[True, True]).reset_
 
 df_full.to_csv("Dataset_Trenes_Espana.csv", index=False, encoding="utf-8-sig")
 with pd.ExcelWriter("Dataset_Trenes_Espana.xlsx", engine="openpyxl") as writer:
-    df_full.to_excel(writer, sheet_name="Dataset_10000", index=False)
+    df_full.to_excel(writer, sheet_name="Dataset_194", index=False)
     df_dicc.to_excel(writer, sheet_name="Diccionario", index=False)
     df_notas.to_excel(writer, sheet_name="Notas y limitaciones", index=False)
 
-print(f"Archivos creados correctamente con {len(df_full)} filas (97 accidentes + 9903 buenos viajes).")
+print(f"Archivos creados correctamente: {len(df_full)} filas x {df_full.shape[1]} columnas (97 accidentes + 97 buenos viajes).")
