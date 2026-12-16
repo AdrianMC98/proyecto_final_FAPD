@@ -4,7 +4,7 @@ import numpy as np
 np.random.seed(42)
 
 # 1. Cargar los 97 accidentes reales del archivo actualizado
-archivo_origen = "Accidentes_de_trenes_actualizado.xlsx"
+archivo_origen = ".\\data\\raw\\Accidentes_de_trenes_actualizado.xlsx"
 df_orig = pd.read_excel(archivo_origen, sheet_name="DataSet Ord")
 df_dicc = pd.read_excel(archivo_origen, sheet_name="Diccionario")
 df_notas = pd.read_excel(archivo_origen, sheet_name="Notas y limitaciones")
@@ -261,8 +261,8 @@ for i in range(n_synth):
 df_full = pd.concat([df_orig, pd.DataFrame(synth_rows)], ignore_index=True)
 df_full = df_full.sort_values(by=["Fecha", "ID"], ascending=[True, True]).reset_index(drop=True)
 
-df_full.to_csv("Dataset_Trenes_Espana.csv", index=False, encoding="utf-8-sig")
-with pd.ExcelWriter("Dataset_Trenes_Espana.xlsx", engine="openpyxl") as writer:
+df_full.to_csv(".\\data\\raw\\Dataset_Trenes_Espana.csv", index=False, encoding="utf-8-sig")
+with pd.ExcelWriter(".\\data\\raw\\Dataset_Trenes_Espana.xlsx", engine="openpyxl") as writer:
     df_full.to_excel(writer, sheet_name="Dataset_194", index=False)
     df_dicc.to_excel(writer, sheet_name="Diccionario", index=False)
     df_notas.to_excel(writer, sheet_name="Notas y limitaciones", index=False)
