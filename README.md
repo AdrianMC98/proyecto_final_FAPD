@@ -10,8 +10,11 @@ El periodo analizado es 2010-2024 y el conjunto final contiene **194 registros**
 ## Integrantes
 
 Adrián Muñoz Chaves
+
 Cristopher Rafael Alarcón Muñoz
+
 Gabriel Moreno Senaha
+
 Regina Coello Coello
 
 ## Objetivos
