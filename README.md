@@ -7,6 +7,13 @@ El periodo analizado es 2010-2024 y el conjunto final contiene **194 registros**
 - 97 accidentes reales de trenes.
 - 97 viajes sin incidentes simulados como grupo de comparación.
 
+## Integrantes
+
+Adrián Muñoz Chaves
+Cristopher Rafael Alarcón Muñoz
+Gabriel Moreno Senaha
+Regina Coello Coello
+
 ## Objetivos
 
 - Limpiar y documentar los datos ferroviarios.
